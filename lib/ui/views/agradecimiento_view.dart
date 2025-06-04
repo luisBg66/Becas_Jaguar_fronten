@@ -12,15 +12,11 @@ class AgradecimientoView extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const LogoJaguarWidget(width: 180), // Llama aquí tu widget de logo
-            const SizedBox(height: 20),
-            const Text(
-              'BECAS JAGUAR',
-              style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold),
-            ),
+            const LogoJaguarWidget(width: 350), // Llama aquí tu widget de logo
+            const SizedBox(height: 10),
             const SizedBox(height: 40),
             const Text(
-              'Graciaos por su Respuestabn vnv',
+              'Graciaos por su Respuestas',
               style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.bold,

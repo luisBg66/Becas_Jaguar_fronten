@@ -9,7 +9,7 @@ class LogoJaguarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Image.asset(
-      'assets/g110.png', // Cambia la ruta si tu logo está en otra carpeta
+      'assets/logo_gracias.png', // Cambia la ruta si tu logo está en otra carpeta
       width: width,
       height: height,
       fit: BoxFit.contain,
