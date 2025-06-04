@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:e301_web/ui/buttons/buttons_Jaguar.dart'; 
+
 
 class AnalisisSolicitudesView extends StatelessWidget {
   const AnalisisSolicitudesView({super.key});
@@ -15,7 +17,7 @@ class AnalisisSolicitudesView extends StatelessWidget {
       },
       {
         'noControl': 'S21030161',
-        'nombre': 'Ana López',
+        'nombre': 'Ana Miranda',
         'correo': 'S21030161@cdhidalgo.tecnm.mx',
         'carrera': 'Mecatrónica',
         'semestre': '6'
@@ -90,10 +92,24 @@ class AnalisisSolicitudesView extends StatelessWidget {
             ...beneficiariosPorSemestre.entries.map((e) => Text('Semestre ${e.key}: ${e.value}')),
             SizedBox(height: 30),
             Text(
-              'Solicitudes recibidas',
+              'Solicitudes Aprobadas',
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 10),
+            // ---- Botón Jaguar aquí ----
+            Align(
+              alignment: Alignment.centerLeft,
+              child: ButtonsJaguar(
+                text: 'Exportar resultados',
+                onPressed: () {
+                  //Funcion de exportar los datos Agrgarar
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Datos Exportados')),
+                  );
+                },
+              ),
+            ),
+            SizedBox(height: 16),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: DataTable(

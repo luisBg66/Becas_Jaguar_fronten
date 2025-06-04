@@ -41,7 +41,7 @@ class buttons_JaguarSecundario extends StatelessWidget {
   const buttons_JaguarSecundario({
     super.key,
     required this.text,
-    required this.onPressed,
+    required this.onPressed, 
   });
 
   @override
