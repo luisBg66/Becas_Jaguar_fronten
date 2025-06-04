@@ -1,3 +1,4 @@
+import 'package:e301_web/ui/dialogs/registros_dialogs.dart';
 import 'package:flutter/material.dart';
 import 'package:e301_web/ui/buttons/buttons_Jaguar.dart';
 
@@ -9,7 +10,7 @@ class RegistrosAlumnosView extends StatelessWidget {
     final alumnos = [
       {
         'noControl': 'S21041181',
-        'nombre': 'Juan Pérez',
+        'nombre': 'Juan Martinez',
         'correo': 'S21041181@cdhidalgo.tecnm.mx',
         'carrera': 'Ingeniería en Sistemas'
       },
@@ -88,26 +89,23 @@ class RegistrosAlumnosView extends StatelessWidget {
                                 ButtonsJaguar(
                                   text: 'Ver registro',
                                   onPressed: () {
-                                    final noControl = alumnos[index]['noControl']!;
-                                    final correo = alumnos[index]['correo']!;
-                                    final noControlValido = RegExp(r'^S\d{8}$').hasMatch(noControl);
-                                    final correoValido = RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$').hasMatch(correo);
-
-                                    if (!noControlValido) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(content: Text('Número de control inválido para ${alumnos[index]['nombre']}')),
-                                      );
-                                      return;
-                                    }
-                                    if (!correoValido) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(content: Text('Correo inválido para ${alumnos[index]['nombre']}')),
-                                      );
-                                      return;
-                                    }
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(content: Text('Ver registro de ${alumnos[index]['nombre']}')),
-                                    );
+                                    final registro = {
+                                      ...alumnos[index], // toma los datos básicos del alumno
+                                      'telefono': '9611234567',
+                                      'municipio': 'Tuxtla Gutiérrez',
+                                      'colonia': 'Centro',
+                                      'calle': 'Primera Norte',
+                                      'numero': '123',
+                                      'promedio': '92.5',
+                                      'materiaRepeticion': 'No',
+                                      'ingresosFamiliares': '8000',
+                                      'personasDependientes': '4',
+                                      'ocupacionPadre': 'Obrero',
+                                      'ocupacionMadre': 'Ama de casa',
+                                      'recibeBeca': 'Sí',
+                                      'integrantesFamilia': '5',
+                                    };
+                                    showRegistroAlumnoDialog(context, registro);
                                   },
                                 ),
                               ),
@@ -118,6 +116,8 @@ class RegistrosAlumnosView extends StatelessWidget {
                     ),
                   ),
                 ),
+
+
               ],
             ),
           );

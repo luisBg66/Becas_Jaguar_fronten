@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:e301_web/ui/buttons/buttons_Jaguar.dart';
+import '../buttons/buttons_Jaguar.dart';
 
 const Color jaguarColor = Color(0xFFCE870E);
 
 /// Diálogo para crear usuario
 Future<Map<String, String>?> showCrearUsuarioDialog(BuildContext context) async {
   String nombre = '';
-  String rango = '';
   String correo = '';
+  String cargo = '';
   String contrasena = '';
   return showDialog<Map<String, String>>(
     context: context,
@@ -23,30 +23,33 @@ Future<Map<String, String>?> showCrearUsuarioDialog(BuildContext context) async 
           fontSize: 22,
         ),
       ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _JaguarInput(
-            label: 'Nombre',
-            onChanged: (v) => nombre = v,
-          ),
-          SizedBox(height: 24),
-          _JaguarInput(
-            label: 'Rango',
-            onChanged: (v) => rango = v,
-          ),
-          SizedBox(height: 24),
-          _JaguarInput(
-            label: 'Correo',
-            onChanged: (v) => correo = v,
-          ),
-          SizedBox(height: 24),
-          _JaguarInput(
-            label: 'Contraseña',
-            onChanged: (v) => contrasena = v,
-            obscureText: true,
-          ),
-        ],
+      content: SizedBox(
+        width: 350,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _JaguarInput(
+              label: 'Nombre',
+              onChanged: (v) => nombre = v,
+            ),
+            SizedBox(height: 20),
+            _JaguarInput(
+              label: 'Correo',
+              onChanged: (v) => correo = v,
+            ),
+            SizedBox(height: 20),
+            _JaguarInput(
+              label: 'Cargo',
+              onChanged: (v) => cargo = v,
+            ),
+            SizedBox(height: 20),
+            _JaguarInput(
+              label: 'Contraseña',
+              obscureText: true,
+              onChanged: (v) => contrasena = v,
+            ),
+          ],
+        ),
       ),
       actionsPadding: EdgeInsets.only(bottom: 24, left: 24, right: 24),
       actionsAlignment: MainAxisAlignment.center,
@@ -59,12 +62,12 @@ Future<Map<String, String>?> showCrearUsuarioDialog(BuildContext context) async 
         ButtonsJaguarTercero(
           text: 'Guardar',
           onPressed: () {
-            if (nombre.isNotEmpty && rango.isNotEmpty && correo.isNotEmpty && contrasena.isNotEmpty) {
+            if (nombre.isNotEmpty && correo.isNotEmpty && cargo.isNotEmpty && contrasena.isNotEmpty) {
               Navigator.pop(context, {
                 'nombre': nombre,
-                'rango': rango,
                 'correo': correo,
-                'contraseña': contrasena,
+                'cargo': cargo,
+                'contrasena': contrasena,
               });
             }
           },
@@ -76,10 +79,10 @@ Future<Map<String, String>?> showCrearUsuarioDialog(BuildContext context) async 
 
 /// Diálogo para editar usuario
 Future<Map<String, String>?> showEditarUsuarioDialog(
-    BuildContext context, String nombre, String rango, String correo) async {
-  TextEditingController nombreCtrl = TextEditingController(text: nombre);
-  TextEditingController rangoCtrl = TextEditingController(text: rango);
-  TextEditingController correoCtrl = TextEditingController(text: correo);
+    BuildContext context, Map<String, String> usuario) async {
+  TextEditingController nombreCtrl = TextEditingController(text: usuario['nombre'] ?? '');
+  TextEditingController correoCtrl = TextEditingController(text: usuario['correo'] ?? '');
+  TextEditingController cargoCtrl = TextEditingController(text: usuario['cargo'] ?? '');
 
   return showDialog<Map<String, String>>(
     context: context,
@@ -94,27 +97,30 @@ Future<Map<String, String>?> showEditarUsuarioDialog(
           fontSize: 22,
         ),
       ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _JaguarInput(
-            label: 'Nombre',
-            controller: nombreCtrl,
-            onChanged: (v) {},
-          ),
-          SizedBox(height: 24),
-          _JaguarInput(
-            label: 'Rango',
-            controller: rangoCtrl,
-            onChanged: (v) {},
-          ),
-          SizedBox(height: 24),
-          _JaguarInput(
-            label: 'Correo',
-            controller: correoCtrl,
-            onChanged: (v) {},
-          ),
-        ],
+      content: SizedBox(
+        width: 350,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _JaguarInput(
+              label: 'Nombre',
+              controller: nombreCtrl,
+              onChanged: (v) {},
+            ),
+            SizedBox(height: 20),
+            _JaguarInput(
+              label: 'Correo',
+              controller: correoCtrl,
+              onChanged: (v) {},
+            ),
+            SizedBox(height: 20),
+            _JaguarInput(
+              label: 'Cargo',
+              controller: cargoCtrl,
+              onChanged: (v) {},
+            ),
+          ],
+        ),
       ),
       actionsPadding: EdgeInsets.only(bottom: 24, left: 24, right: 24),
       actionsAlignment: MainAxisAlignment.center,
@@ -129,8 +135,8 @@ Future<Map<String, String>?> showEditarUsuarioDialog(
           onPressed: () {
             Navigator.pop(context, {
               'nombre': nombreCtrl.text,
-              'rango': rangoCtrl.text,
               'correo': correoCtrl.text,
+              'cargo': cargoCtrl.text,
             });
           },
         ),
