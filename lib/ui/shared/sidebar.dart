@@ -23,76 +23,53 @@ class Sidebar extends StatelessWidget {
       child: ListView(
         physics: ClampingScrollPhysics(),
         children: [
-          //Logo
+          // Logo
           Logo(),
           SizedBox(height: 50),
 
-          //Opciones
-          TextSeparator(text: 'main'),
+          // Opciones principales
+          TextSeparator(text: 'Menú principal'),
           MenuItem(
             text: 'Dashboard',
-            icon: Icons.compass_calibration_outlined,
+            icon: Icons.dashboard_outlined,
             onPressed: () => navigateTo(Flurorouter.dashboardRoute),
             isActive: false,
           ),
           MenuItem(
             text: 'Registros',
-            icon: Icons.shopping_cart_checkout_outlined,
+            icon: Icons.assignment_outlined, // Cambiado a un icono más representativo
             onPressed: () => navigateTo(Flurorouter.registrosAlumnosRoute),
           ),
           MenuItem(
-            text: 'Analicis',
-            icon: Icons.show_chart_outlined,
+            text: 'Análisis',
+            icon: Icons.analytics_outlined, // Cambiado a un icono más representativo
             onPressed: () => navigateTo(Flurorouter.AnalisisSolicitudes),
           ),
           MenuItem(
-            text: 'Categories',
-            icon: Icons.layers_clear_outlined,
-            onPressed: () {},
-          ),
-          MenuItem(
-            text: 'Configuracion',
-            icon: Icons.dashboard_outlined,
-            onPressed: () => navigateTo(Flurorouter.Configuracion),
+            text: 'Usuarios',
+            icon: Icons.people_alt_outlined,
+            onPressed: () => navigateTo(Flurorouter.usersRoute),
           ),
           MenuItem(
             text: 'Formularios',
-            icon: Icons.attach_money_outlined,
+            icon: Icons.description_outlined, // Cambiado a un icono más representativo
             onPressed: () => navigateTo(Flurorouter.Formularioedit),
           ),
           MenuItem(
-            text: 'Usarios',
-            icon: Icons.people_alt_outlined,
-            onPressed: ()=> navigateTo(Flurorouter.usersRoute),
+            text: 'Configuración',
+            icon: Icons.settings_outlined,
+            onPressed: () => navigateTo(Flurorouter.Configuracion),
           ),
           SizedBox(height: 30),
-          TextSeparator(text: 'UI Elements'),
+
+          // Salida
+          TextSeparator(text: 'Salir'),
           MenuItem(
-            text: 'Icons',
-            icon: Icons.list_alt_outlined,
-            onPressed: () => navigateTo(Flurorouter.iconsRoute),
-          ),
-          MenuItem(
-            text: 'Marketing',
-            icon: Icons.mark_email_read_outlined,
-            onPressed: () {},
-          ),
-          MenuItem(
-            text: 'Campaign',
-            icon: Icons.note_alt_outlined,
-            onPressed: () {},
-          ),
-          MenuItem(
-            text: 'Black',
-            icon: Icons.post_add_outlined,
-            onPressed: () {},
-          ),
-          SizedBox(height: 30),
-          TextSeparator(text: 'Exit'),
-          MenuItem(
-            text: 'Logout',
+            text: 'Cerrar sesión',
             icon: Icons.exit_to_app_outlined,
-            onPressed: () {},
+            onPressed: () {
+              // Aquí puedes agregar la lógica de logout
+            },
           ),
         ],
       ),
